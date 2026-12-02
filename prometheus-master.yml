@@ -144,3 +144,13 @@ scrape_configs:
         - '{job="gatotech", __name__=~".*substrate_rpc_calls_sta.*"}'
     static_configs:
       - targets: ['federate.gatotech.network']
+  - job_name: "NodeStake"
+    scrape_interval: 15s
+    honor_labels: true
+    metrics_path: "/federate"
+    scheme: https
+    params:
+      "match[]":
+        - 'substrate_rpc_calls_started{job="NodeStake"}'
+    static_configs:
+      - targets: ['metrics-polkadot.nodestake.org:443']
