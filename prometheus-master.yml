@@ -154,3 +154,14 @@ scrape_configs:
         - 'substrate_rpc_calls_started{job="NodeStake"}'
     static_configs:
       - targets: ['metrics-polkadot.nodestake.org:443']
+  # Turboflakes
+  - job_name: "turboflakes"
+    scrape_interval: 15s
+    honor_labels: true
+    metrics_path: "/federate"
+    scheme: https
+    params:
+      "match[]":
+        - '{job="turboflakes", __name__=~".*substrate_rpc_calls_sta.*"}'
+    static_configs:
+      - targets: ['prom.rpc.turboflakes.io']
